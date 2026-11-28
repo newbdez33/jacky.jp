@@ -31,7 +31,7 @@ export function Hero() {
           {copy.motivation}
         </p>
 
-        <div className="mt-10 border-t border-white/10 pt-7">
+        <div id="experience" className="mt-10 scroll-mt-8 border-t border-white/10 pt-7">
           <h2 className="text-xl font-semibold tracking-tight">{copy.experienceTitle}</h2>
           <div className="mt-6 grid gap-8 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-9">
             {copy.experience.map(item => (

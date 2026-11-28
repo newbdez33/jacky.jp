@@ -1,6 +1,6 @@
 export const supportCopy = {
   en: {
-    home: "Back to Jacky", termsLink: "Service rules",
+    home: "Back to Jacky", termsLink: "Service rules", advisoryLink: "Back to technical advice",
     preview: "SERVICE PREVIEW",
     contact: {
       purposeNote: "Please mention “technical advice and support” when you contact me.",
@@ -38,7 +38,7 @@ export const supportCopy = {
     },
   },
   ja: {
-    home: "Jackyのトップへ", termsLink: "サービスのルール",
+    home: "Jackyのトップへ", termsLink: "サービスのルール", advisoryLink: "技術相談に戻る",
     preview: "サービスプレビュー",
     contact: {
       purposeNote: "ご連絡の際は「技術相談・サポート」とお伝えください。",
@@ -76,7 +76,7 @@ export const supportCopy = {
     },
   },
   zh: {
-    home: "返回 Jacky 主页", termsLink: "服务规则",
+    home: "返回 Jacky 主页", termsLink: "服务规则", advisoryLink: "返回技术咨询",
     preview: "服务预览",
     contact: {
       purposeNote: "联系时请注明来意：技术咨询与支持。",

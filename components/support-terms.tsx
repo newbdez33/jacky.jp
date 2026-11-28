@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { advisoryCopy } from "@/lib/advisory-copy";
 import { getAdvisoryPricing } from "@/lib/advisory-pricing";
 import { useLanguage } from "@/lib/i18n-context";
@@ -14,6 +15,7 @@ export function SupportTerms() {
 
   return (
     <>
+      <Link href={`/support?lang=${language}`} className="mb-7 inline-block rounded-sm text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring">{shared.advisoryLink}</Link>
       <p className="text-sm tracking-wide text-muted-foreground">{shared.preview}</p>
       <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">{copy.title}</h1>
       <p className="mt-4 text-base leading-[1.8] text-muted-foreground">{copy.introduction}</p>
