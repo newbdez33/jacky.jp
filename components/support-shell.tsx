@@ -22,7 +22,7 @@ export function SupportShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       <main className="mx-auto max-w-3xl px-4 py-9 md:px-0 md:py-12">{children}</main>
-      <Footer />
+      <Footer id="contact" />
     </div>
   );
 }

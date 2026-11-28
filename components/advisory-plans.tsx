@@ -33,7 +33,7 @@ export function AdvisoryPlans() {
   }
 
   return (
-    <section id="support-plans" className="flex scroll-mt-8 flex-col px-4 md:px-0" aria-labelledby="plans-heading">
+    <section id="support-plans" className="flex scroll-mt-8 flex-col" aria-labelledby="plans-heading">
       <div className="mx-auto w-full max-w-3xl border-t border-white/10 pt-8 md:pt-10">
         <h2 id="plans-heading" className="text-2xl font-semibold tracking-tight">{copy.plansTitle}</h2>
         <p className="mt-3 text-base leading-[1.8] text-muted-foreground">{copy.plansDescription}</p>

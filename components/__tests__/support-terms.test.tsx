@@ -20,5 +20,6 @@ describe("Localized service pricing", () => {
     expect(screen.getByText(yearly)).toBeVisible();
     expect(screen.getByText(session)).toBeVisible();
     expect(screen.getByText(text => text.includes(currency))).toBeVisible();
+    expect(screen.getByRole("link")).toHaveAttribute("href", `/support?lang=${language}`);
   });
 });

@@ -4,7 +4,7 @@ A minimal, dark-themed portfolio and technical advisory website built with Next.
 
 ## Overview
 
-This website presents Jacky's development and infrastructure experience, technical advisory plans, and contact options in English, Japanese, and Chinese. Visitors can discuss their needs through WeChat, LINE, or Telegram, then agree on a payment method. The site does not process payments or bookings.
+This website presents Jacky's development and infrastructure experience, services, and contact options in English, Japanese, and Chinese. The homepage links to chotatsu-mcp, a public IT procurement service for Japan, and the technical advisory page at `/support`. Visitors can discuss their needs through WeChat, LINE, or Telegram, then agree on a payment method. The site does not process payments or bookings.
 
 ## Tech Stack
 
@@ -24,7 +24,8 @@ This website presents Jacky's development and infrastructure experience, technic
 - **AI Token Activity**: A daily token calendar with the same layout, animation, and tooltips as the GitHub graph.
 - ⚡ **Responsive Design**: Optimized for mobile and desktop.
 - 🎨 **Minimalist UI**: Clean typography and spacing.
-- 💬 **Technical Advisory**: Casual subscriptions, separate consultations, and direct contact options.
+- **Service Directory**: Homepage links to [chotatsu-mcp](https://chotatsu.jacky.jp/) and the technical advisory page.
+- 💬 **Technical Advisory**: A dedicated `/support` page with Casual subscriptions, separate consultations, and direct contact options.
 - 🌐 **Three Languages**: English, Japanese, and Chinese, with a shared font and language selection through `?lang=en`, `?lang=ja`, or `?lang=zh`.
 
 ## Getting Started
@@ -69,7 +70,7 @@ this build-time URL.
 
 ## Customization
 
-Profile and plan content is in `lib/advisory-copy.ts`. Fixed advisory prices are in `lib/advisory-pricing.ts`: USD for English, JPY for Japanese, and CNY for Chinese. Service rules and contact labels are in `lib/support-copy.ts`. The `/support/terms` page separates confirmed rules from draft terms and is excluded from indexing while those terms are under review. See [advisory service notes](docs/advisory-launch.md) for the manual payment and booking process.
+Service cards are defined in `lib/service-copy.ts`. Profile and plan content is in `lib/advisory-copy.ts`. Fixed advisory prices are in `lib/advisory-pricing.ts`: USD for English, JPY for Japanese, and CNY for Chinese. Service rules and contact labels are in `lib/support-copy.ts`. The `/support/terms` page separates confirmed rules from draft terms and is excluded from indexing while those terms are under review. See [advisory service notes](docs/advisory-launch.md) for the manual payment and booking process.
 
 Styles are defined in `app/globals.css`.
 

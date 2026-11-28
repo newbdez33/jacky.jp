@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { AdvisoryPlans } from "@/components/advisory-plans";
-import { Hero } from "@/components/hero";
+import SupportPage from "@/app/support/page";
+import SupportLayout from "@/app/support/layout";
 import { LanguageProvider, useLanguage } from "@/lib/i18n-context";
 
 function LanguageControl() {
@@ -11,8 +11,7 @@ function LanguageControl() {
 function renderAdvisory() {
   return render(
     <LanguageProvider>
-      <Hero />
-      <AdvisoryPlans />
+      <SupportLayout><SupportPage /></SupportLayout>
       <LanguageControl />
     </LanguageProvider>
   );
@@ -55,14 +54,14 @@ describe("Technical advisory page", () => {
     renderAdvisory();
     fireEvent.click(await screen.findByRole("button", { name: /Yearly/ }));
     fireEvent.click(screen.getByRole("button", { name: "Switch to Japanese" }));
-    expect(await screen.findByText("AIで開発を加速。")).toBeVisible();
+    expect(await screen.findByText("技術の課題を整理し、")).toBeVisible();
     expect(screen.getByText("¥129,999")).toBeVisible();
-    expect(screen.getByText("チャット：中国語・日本語・英語")).toBeVisible();
-    expect(screen.getByText("面談：中国語・英語")).toBeVisible();
-    fireEvent.click(screen.getByRole("button", { name: "中文" }));
+    expect(screen.getAllByText("チャット：中国語・日本語・英語")[0]).toBeVisible();
+    expect(screen.getAllByText("面談：中国語・英語")[0]).toBeVisible();
+    fireEvent.click(within(screen.getByRole("banner")).getByRole("button", { name: "中文" }));
     expect(screen.getByText("CN¥5,500")).toBeVisible();
     expect(screen.getByText("含税 · 每年一次支付 CN¥5,500，折合约 CN¥458 / 月。")).toBeVisible();
-    fireEvent.click(screen.getByRole("button", { name: "EN" }));
+    fireEvent.click(within(screen.getByRole("banner")).getByRole("button", { name: "EN" }));
     expect(screen.getByText("US$850")).toBeVisible();
   });
 
@@ -87,10 +86,10 @@ describe("Technical advisory page", () => {
 
   it("opens Chinese links and keeps the selected language in the URL", async () => {
     localStorage.setItem("language", "en");
-    window.history.replaceState(null, "", "/?lang=zh");
+    window.history.replaceState(null, "", "/support?lang=zh");
     renderAdvisory();
-    expect(await screen.findByText("AI 加速开发。")).toBeVisible();
-    expect(screen.getByText("文字：中文、日文、英文")).toBeVisible();
+    expect(await screen.findByText("技术问题，")).toBeVisible();
+    expect(screen.getAllByText("文字：中文、日文、英文")[0]).toBeVisible();
     expect(screen.getByText("CN¥550")).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "先聊聊订阅" }));
     expect(within(screen.getByRole("dialog")).getByText("CN¥550 / 月 · 含税")).toBeVisible();
@@ -99,9 +98,13 @@ describe("Technical advisory page", () => {
     expect(within(screen.getByRole("dialog")).getByText("CN¥450 / 50 分钟 · 含税")).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "返回服务方案" }));
     expect(document.documentElement.lang).toBe("zh-CN");
+    expect(screen.getByRole("link", { name: "了解我的经历" })).toHaveAttribute("href", "/?lang=zh#experience");
+    expect(screen.getByRole("link", { name: "服务规则" })).toHaveAttribute("href", "/support/terms?lang=zh");
+    expect(screen.getByRole("link", { name: "先聊聊需求" })).toHaveAttribute("href", "#contact");
+    expect(document.getElementById("contact")).toBeInTheDocument();
     expect(screen.getByAltText("Jacky")).toHaveAttribute("src", expect.stringContaining("jacky-avatar.webp"));
-    fireEvent.click(screen.getByRole("button", { name: "EN" }));
-    expect(screen.getByText("Build with AI.")).toBeVisible();
+    fireEvent.click(within(screen.getByRole("banner")).getByRole("button", { name: "EN" }));
+    expect(screen.getByText("A technical question.")).toBeVisible();
     expect(screen.getByText("US$85")).toBeVisible();
     expect(window.location.search).toBe("?lang=en");
   });

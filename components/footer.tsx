@@ -20,15 +20,15 @@ function XIcon({ className }: { className?: string }) {
   );
 }
 
-export function Footer() {
+export function Footer({ id, showServiceRules = true }: { id?: string; showServiceRules?: boolean }) {
   const { t, language, setLanguage } = useLanguage();
 
   return (
-    <footer className="py-6 md:py-8 text-sm text-muted-foreground animate-in fade-in slide-in-from-bottom-8 duration-700 delay-300">
+    <footer id={id} className="scroll-mt-8 py-6 md:py-8 text-sm text-muted-foreground animate-in fade-in slide-in-from-bottom-8 duration-700 delay-300">
       <div className="max-w-3xl mx-auto px-4 md:px-0 space-y-6">
-        <div className="flex flex-wrap gap-x-6 gap-y-3">
+        {showServiceRules && <div className="flex flex-wrap gap-x-6 gap-y-3">
           <Link href={`/support/terms?lang=${language}`} className="rounded-sm underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring">{supportCopy[language].termsLink}</Link>
-        </div>
+        </div>}
         <div className="space-y-4">
           <p className="text-sm text-muted-foreground">{t.footer.reachMe}</p>
           <ContactMethods />
