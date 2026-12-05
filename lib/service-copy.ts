@@ -1,3 +1,5 @@
+const procurementAction = "入札ねこ｜官公庁のIT入札情報";
+
 export const serviceCopy = {
   en: {
     title: "Services I offer.",
@@ -6,7 +8,7 @@ export const serviceCopy = {
       label: "Procurement information",
       subtitle: "Public IT opportunities in Japan",
       description: "Explore IT procurement notices from government agencies, local authorities, and public institutions. Filter by region, agency, or keyword.",
-      action: "Explore procurement notices",
+      action: procurementAction,
     },
     advisory: {
       label: "Technical advice",
@@ -22,7 +24,7 @@ export const serviceCopy = {
       label: "調達情報サービス",
       subtitle: "日本の公共IT調達を探す",
       description: "国・自治体・公共機関のIT調達公告を集約。地域・機関・キーワードで、関連する案件を探せます。",
-      action: "調達案件を見てみる",
+      action: procurementAction,
     },
     advisory: {
       label: "技術相談サービス",
@@ -38,7 +40,7 @@ export const serviceCopy = {
       label: "采购信息服务",
       subtitle: "日本公共 IT 采购检索",
       description: "汇集政府、自治体与公共机构的 IT 采购公告，按地区、机构和关键词找到相关项目。",
-      action: "浏览采购项目",
+      action: procurementAction,
     },
     advisory: {
       label: "技术咨询服务",
