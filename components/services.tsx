@@ -9,7 +9,7 @@ export function Services() {
   const { language } = useLanguage();
   const copy = serviceCopy[language];
   const services = [
-    { title: "chotatsu-mcp", copy: copy.procurement, Icon: FileSearch, href: "https://chotatsu.jacky.jp/", external: true },
+    { title: "chotatsu-mcp", copy: copy.procurement, Icon: FileSearch, href: "https://nyusatsuneko.jp/", external: true },
     { title: "Technical Advisory", copy: copy.advisory, Icon: MessageSquare, href: `/support?lang=${language}`, external: false },
   ];
 

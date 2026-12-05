@@ -24,7 +24,7 @@ This website presents Jacky's development and infrastructure experience, service
 - **AI Token Activity**: A daily token calendar with the same layout, animation, and tooltips as the GitHub graph.
 - ⚡ **Responsive Design**: Optimized for mobile and desktop.
 - 🎨 **Minimalist UI**: Clean typography and spacing.
-- **Service Directory**: Homepage links to [chotatsu-mcp](https://chotatsu.jacky.jp/) and the technical advisory page.
+- **Service Directory**: Homepage links to [chotatsu-mcp](https://nyusatsuneko.jp/) and the technical advisory page.
 - 💬 **Technical Advisory**: A dedicated `/support` page with Casual subscriptions, separate consultations, and direct contact options.
 - 🌐 **Three Languages**: English, Japanese, and Chinese, with a shared font and language selection through `?lang=en`, `?lang=ja`, or `?lang=zh`.
 

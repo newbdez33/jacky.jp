@@ -23,11 +23,11 @@ describe("Homepage service navigation", () => {
     render(<LanguageProvider><Home /></LanguageProvider>);
 
     const services = await screen.findByRole("region", { name: title });
-    const links = within(services).getAllByRole("link");
-    expect(links).toHaveLength(2);
-    expect(links[0]).toHaveAttribute("href", "https://chotatsu.jacky.jp/");
-    expect(links[0]).toHaveAttribute("target", "_blank");
-    expect(links[0]).toHaveAttribute("rel", "noopener noreferrer");
+    expect(within(services).getAllByRole("link")).toHaveLength(2);
+    const procurementLink = within(services).getByRole("link", { name: "入札ねこ｜官公庁のIT入札情報", exact: true });
+    expect(procurementLink).toHaveAttribute("href", "https://nyusatsuneko.jp/");
+    expect(procurementLink).toHaveAttribute("target", "_blank");
+    expect(procurementLink).toHaveAttribute("rel", "noopener noreferrer");
     expect(within(services).getByRole("link", { name: action })).toHaveAttribute("href", `/support?lang=${language}`);
     expect(screen.queryByRole("article", { name: "Casual" })).not.toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Activity calendars" })).toBeInTheDocument();
