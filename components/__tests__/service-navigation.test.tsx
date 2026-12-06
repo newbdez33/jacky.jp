@@ -23,6 +23,7 @@ describe("Homepage service navigation", () => {
     render(<LanguageProvider><Home /></LanguageProvider>);
 
     const services = await screen.findByRole("region", { name: title });
+    expect(within(services).getByRole("heading", { level: 3, name: "入札ねこ" })).toBeVisible();
     expect(within(services).getAllByRole("link")).toHaveLength(2);
     const procurementLink = within(services).getByRole("link", { name: "入札ねこ｜官公庁のIT入札情報", exact: true });
     expect(procurementLink).toHaveAttribute("href", "https://nyusatsuneko.jp/");

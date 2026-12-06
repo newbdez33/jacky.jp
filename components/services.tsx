@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { ArrowUpRight, FileSearch, MessageSquare } from "lucide-react";
 import { useLanguage } from "@/lib/i18n-context";
-import { serviceCopy } from "@/lib/service-copy";
+import { procurementServiceName, serviceCopy } from "@/lib/service-copy";
 
 export function Services() {
   const { language } = useLanguage();
   const copy = serviceCopy[language];
   const services = [
-    { title: "chotatsu-mcp", copy: copy.procurement, Icon: FileSearch, href: "https://nyusatsuneko.jp/", external: true },
+    { title: procurementServiceName, copy: copy.procurement, Icon: FileSearch, href: "https://nyusatsuneko.jp/", external: true },
     { title: "Technical Advisory", copy: copy.advisory, Icon: MessageSquare, href: `/support?lang=${language}`, external: false },
   ];
 

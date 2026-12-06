@@ -1,4 +1,5 @@
-const procurementAction = "入札ねこ｜官公庁のIT入札情報";
+export const procurementServiceName = "入札ねこ";
+const procurementAction = `${procurementServiceName}｜官公庁のIT入札情報`;
 
 export const serviceCopy = {
   en: {
